@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hafan Sleep</title>
+<meta name="claude:search" content="A coming-soon landing page for Hafan Sleep, a mattress brand. Visitors watch a floating 3D mattress, scroll through a story that opens the mattress layer by layer and explains each one, then join the launch list. Deep navy night sky with white and pale blue silk waves, classical serif lettering. Like a premium product launch or scrollytelling teaser site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE hushed, luxurious occasion: a launch poster for a bed
+   IDEA the brand's embroidered label: navy cloth, white thread, a pale blue swoosh of silk
+   PICTURE a floating 3D mattress under drifting silk waves; later the same mattress pulled apart layer by layer
+   COLOUR fixed night palette: logo navy #07132d, thread white #eef3fb, silk blue #8fbfe6, pillow white band
+   TYPE Cinzel (the logo's carved capitals) + Jost
+   LAYOUT logo crowning a full-bleed 3D scene, headline and sign-up along its foot; phone stacks logo, scene, form */
+:root{color-scheme:dark;--bg:#07132d;--deep:#040b1f;--ink:#eef3fb;--mute:#a8b8d3;--sky:#8fbfe6;--line:rgba(238,243,251,.14);--paper:#f4f7fb;--navy:#0d1d42}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,48px)}
+h3{font-size:20px}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);transition:background .3s}
+nav.solid{background:rgba(4,11,31,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mark{font-family:Cinzel,serif;font-weight:600;font-size:19px;text-decoration:none;letter-spacing:.06em}
+.mark span{color:var(--sky)}
+nav ul{display:flex;gap:clamp(12px,2.4vw,32px);list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--mute)}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--deep);font:500 15px Jost,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.btn:hover{background:var(--sky);border-color:var(--sky)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:rgba(238,243,251,.1)}
+.btn:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+/* hero */
+.hero{position:relative;min-height:min(100svh,980px);display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(120% 80% at 50% 30%,#0c1d45 0%,var(--bg) 55%,var(--deep) 100%);overflow:hidden}
+#heroGL{position:absolute;inset:0;width:100%;height:100%;display:block}
+.crest{position:relative;z-index:2;margin:96px auto 0;width:min(600px,82vw);filter:drop-shadow(0 6px 24px rgba(0,0,0,.45))}
+.crest img{width:100%;height:auto;display:block}
+.foot{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding:0 max(5vw,16px) clamp(28px,5vh,56px);max-width:1340px;margin:0 auto;width:100%}
+.foot h1{font-size:clamp(30px,3.8vw,50px)}
+.foot .lede{color:var(--mute);margin:14px 0 0}
+.soon{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--sky);font-size:15px}
+.soon i{width:8px;height:8px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 0 rgba(143,191,230,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(143,191,230,0)}100%{box-shadow:0 0 0 0 rgba(143,191,230,0)}}
+form.notify{display:flex;gap:10px;flex-wrap:wrap;background:rgba(4,11,31,.55);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:6px}
+form.notify input{flex:1 1 200px;min-height:46px;border:0;background:transparent;color:var(--ink);font:16px Jost,sans-serif;padding:0 16px;border-radius:999px}
+form.notify input::placeholder{color:#8296b8}
+.msg{min-height:1.6em;margin:10px 4px 0;font-size:15px;color:var(--sky)}
+.hint{position:absolute;z-index:2;left:50%;bottom:10px;transform:translateX(-50%);font-size:13px;color:#7d90b2}
+/* haven */
+.haven .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:end}
+.word{font-family:Cinzel,serif;font-size:clamp(46px,7vw,92px);line-height:1;color:var(--ink)}
+.word small{display:block;font-family:Jost,sans-serif;font-size:17px;color:var(--sky);margin-top:12px;letter-spacing:0}
+.haven p{color:var(--mute)}
+/* scroll story */
+.layers{background:linear-gradient(180deg,var(--bg),var(--deep))}
+.layers .head{max-width:1240px;margin:0 auto}
+.story{max-width:1240px;margin:32px auto 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.stage{position:sticky;top:84px;height:calc(100svh - 110px);min-height:420px;max-height:760px;border-radius:20px;background:radial-gradient(80% 70% at 50% 40%,#122a5c,#081430);border:1px solid var(--line);overflow:hidden;touch-action:pan-y}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.stage .tip{position:absolute;right:16px;bottom:14px;font-size:13px;color:#7d90b2}
+.cap{position:absolute;left:18px;top:16px;right:18px;display:flex;justify-content:space-between;gap:12px;font-size:15px;pointer-events:none}
+.cap b{font-weight:500}
+.cap span{color:var(--sky);white-space:nowrap}
+.meter{position:absolute;left:18px;top:56px;bottom:52px;width:10px;display:flex;flex-direction:column;gap:3px;pointer-events:none}
+.meter i{border-radius:3px;background:rgba(238,243,251,.16);transition:background .35s}
+.meter i.on{background:var(--sky)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(238,243,251,.08)}
+.bar i{display:block;height:100%;width:0;background:var(--sky)}
+.step{min-height:78vh;display:flex;align-items:center}
+.step:first-child{min-height:60vh;align-items:flex-start;padding-top:8vh}
+.step:last-child{min-height:70vh}
+.card2{padding:26px 26px 22px;border-radius:18px;border:1px solid var(--line);background:transparent;opacity:.38;transform:translateY(14px);transition:opacity .45s,transform .45s,border-color .45s}
+.step.on .card2{opacity:1;transform:none;border-color:rgba(143,191,230,.55)}
+.card2 small{display:block;color:var(--sky);font-size:14px;margin-bottom:8px}
+.card2 h3{font-size:24px;margin-bottom:10px}
+.card2 p{color:var(--mute);margin:0}
+.card2 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.card2 .facts span{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:0}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+.note{font-size:13px;color:#7d90b2;margin-top:14px}
+/* promises */
+.paper{background:var(--paper);color:var(--navy)}
+.paper .sub{color:#4a5b7c}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:36px}
+.card{background:#fff;border-radius:18px;padding:26px 22px;border:1px solid #dfe6f1}
+.card svg{width:46px;height:46px;margin-bottom:18px}
+.card h3{margin-bottom:8px;font-size:19px}
+.card p{font-size:16px;color:#4a5b7c;margin:0}
+.sizes{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;align-items:flex-end}
+.size{display:grid;justify-items:center;gap:8px;font-size:14px;color:#4a5b7c}
+.size div{background:linear-gradient(180deg,#fff,#e8eef7);border:1.5px solid #b9c8df;border-radius:6px}
+.size b{color:var(--navy);font-weight:500}
+/* faq */
+.faq .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px)}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:14px 0;font-size:18px;font-weight:400}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--sky);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute)}
+/* closing */
+.close{text-align:center;background:radial-gradient(70% 100% at 50% 100%,#14306a,var(--deep) 70%)}
+.close h2{max-width:16ch;margin:0 auto 14px}
+.close p{margin:0 auto 26px;color:var(--mute)}
+.close form{max-width:520px;margin:0 auto}
+footer{background:var(--deep);border-top:1px solid var(--line);font-size:14px;color:#7d90b2}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.haven .grid,.faq .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.story{display:block}.stage{top:78px;height:50svh;min-height:300px;z-index:0}.steps{position:relative;z-index:1}.step,.step:first-child,.step:last-child{min-height:72vh;align-items:flex-end;padding-top:0;padding-bottom:4vh}.card2{opacity:.95;background:linear-gradient(180deg,rgba(4,11,31,.55),rgba(4,11,31,.85))}}
+@media(max-width:700px){nav ul li.opt{display:none}.foot{grid-template-columns:minmax(0,1fr)}.crest{margin-top:84px}}
+@media(max-width:480px){.cards{grid-template-columns:minmax(0,1fr)}nav ul{display:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.card2{transition:none}.soon i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="mark" href="#top">HAFAN <span>SLEEP</span></a>
+  <ul><li class="opt"><a href="#haven">Our name</a></li><li><a href="#layers">Inside</a></li><li class="opt"><a href="#promise">Promise</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <a class="btn ghost" href="#join">Get notified</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="heroGL" aria-label="A 3D mattress floating beneath drifting silk waves"></canvas>
+  <div class="crest"><img src="logo-clear.webp" width="1400" height="520" alt="Hafan Sleep logo"></div>
+  <div></div>
+  <div class="foot">
+    <div>
+      <div class="soon"><i></i>Coming soon</div>
+      <h1>A haven for your nights is on its way</h1>
+      <p class="lede">Five layers of breathable comfort, built to hold you still and keep you cool. Be first to sleep on it.</p>
+    </div>
+    <div>
+      <form class="notify" novalidate><label for="em1" hidden>Email address</label><input id="em1" type="email" placeholder="Your email address" autocomplete="email" required><button class="btn" type="submit">Notify me</button></form>
+      <p class="msg" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="hint">Scroll to look inside</div>
+</header>
+
+<section class="band haven" id="haven">
+  <div class="wrap grid">
+    <div class="word rv">Hafan<small>(Welsh) a haven, a safe harbour</small></div>
+    <div class="rv">
+      <p>We named the mattress after the place you go back to at the end of every day. Calm water, a still harbour, somewhere to rest.</p>
+      <p style="margin:0">Hafan is designed in layers that each do one job well: carry you, cradle you, cool you. No gimmicks, just a bed you look forward to. Keep scrolling and we'll open it up.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band layers" id="layers">
+  <div class="head">
+    <h2>Five layers, one deep sleep</h2>
+    <p style="color:var(--mute);margin-top:14px">Scroll and the mattress opens up, one layer at a time.</p>
+  </div>
+  <div class="story">
+    <div class="stage">
+      <canvas id="layerGL" aria-label="3D mattress that opens layer by layer as you scroll"></canvas>
+      <div class="cap"><b id="capT">Hafan mattress</b><span id="capM"></span></div>
+      <div class="meter" id="meter"></div>
+      <span class="tip">Drag to turn</span>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+  <p class="note" style="max-width:1240px;margin-inline:auto">Sample product details for this preview; final specs to follow.</p>
+</section>
+
+<section class="band paper" id="promise">
+  <div class="wrap">
+    <h2>Made to be slept on, not sold to you</h2>
+    <p class="sub" style="margin-top:14px">What every Hafan mattress will come with.</p>
+    <div class="cards" id="cards"></div>
+    <div class="sizes" id="sizes"></div>
+    <p class="note" style="color:#6b7b98">Sample copy for this preview: confirm trial length, delivery and warranty terms before launch.</p>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap grid">
+    <h2>Questions before launch</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="band close" id="join">
+  <h2>Be the first to rest at Hafan</h2>
+  <p>One email when we launch, plus early-access pricing for the list. Nothing else.</p>
+  <form class="notify" novalidate><label for="em2" hidden>Email address</label><input id="em2" type="email" placeholder="Your email address" autocomplete="email" required><button class="btn" type="submit">Join the list</button></form>
+  <p class="msg" aria-live="polite"></p>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap"><span class="mark" style="color:var(--ink)">HAFAN <span>SLEEP</span></span><span>hello@hafansleep.com (sample address)</span><span>© 2026 Hafan Sleep</span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LAYERS=[
+  {n:'Quilted cover',h:.13,c:'#f4f6fb',mm:'40 mm',d:'Soft-knit fabric quilted over a fibre wadding, zipped and removable for washing.'},
+  {n:'Cooling gel foam',h:.16,c:'#8fbfe6',mm:'30 mm',d:'Open-cell foam infused with gel draws heat away so you stay cool through the night.'},
+  {n:'Memory foam',h:.2,c:'#dfe7f3',mm:'50 mm',d:'Slow-response foam that softens to your shape and eases pressure at hips and shoulders.'},
+  {n:'Pocket springs',h:.46,c:'#b9c9e2',mm:'140 mm',d:'Hundreds of individually wrapped springs move on their own, so you won\'t feel a partner turn.',spring:true},
+  {n:'Support base',h:.2,c:'#2a4a86',mm:'40 mm',d:'High-density foam gives the springs a firm, even footing and strong edges to sit on.'}
+];
+const CARDS=[
+  ['100-night trial','Sleep on it for a season. If it is not your haven, we collect it.','M8 30a15 15 0 1 0 6-22M8 8v8h8'],
+  ['Free delivery','Rolled and boxed to fit any doorway, then it rises to full size in hours.','M4 14h26v18H4zM30 20h8l6 6v6H30M12 36a3 3 0 1 0 0-.1M36 36a3 3 0 1 0 0-.1'],
+  ['10-year guarantee','Built from foams and springs chosen to hold their shape for years.','M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10zM17 24l5 5 9-10'],
+  ['Breathable build','Open-cell foams and a spring core let air move through every layer.','M6 18c6-6 12 6 18 0s12 6 18 0M6 28c6-6 12 6 18 0s12 6 18 0M6 38c6-6 12 6 18 0s12 6 18 0']
+];
+const SIZES=[['Single','90 × 190 cm',90],['Small double','120 × 190 cm',120],['Double','135 × 190 cm',135],['King','150 × 200 cm',150],['Super king','180 × 200 cm',180]];
+const FAQS=[
+  ['When does Hafan launch?','Soon. Join the list and you will get one email the day it goes on sale, with early-access pricing.'],
+  ['How firm is it?','Medium-firm: the memory foam gives a gentle sink while the pocket springs keep your spine aligned. It suits back and side sleepers best.'],
+  ['Will it sleep hot?','The cooling gel layer and open spring core are there to move heat and air away from you, so it stays fresh through the night.'],
+  ['What sizes will there be?','Single through to super king, in standard UK sizes, all with the same five layers.'],
+  ['How is it delivered?','Compressed and rolled into a box that fits through any door. Unbox it on the bed frame and give it a few hours to rise.']
+];
+const $=s=>document.querySelector(s);
+$('#cards').innerHTML=CARDS.map(([t,p,d])=>`<div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="#2a4a86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="23" fill="#e8f1fa" stroke="none"/><path d="${d}"/></svg><h3>${t}</h3><p>${p}</p></div>`).join('');
+$('#sizes').innerHTML=SIZES.map(([n,s,w])=>`<div class="size"><div style="width:${w*.5}px;height:${(s.includes('200')?200:190)*.42}px"></div><b>${n}</b><span>${s}</span></div>`).join('');
+$('#faqs').innerHTML=FAQS.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+const FACTS=[['Removable','Washable at 40°C','Soft-knit'],['Draws heat away','Open-cell'],['Pressure relief','Hips and shoulders'],['Individually wrapped','No partner disturbance','Strong edges'],['High density','Even footing']];
+const STEPS=[{t:'Looks simple from the outside',k:'Closed',p:'A clean, quilted mattress about 30 cm deep. Inside, five layers work together. Scroll to open it up.',sel:-1,open:0},
+  ...LAYERS.map((l,i)=>({t:l.n,k:`Layer ${i+1} of 5`,p:l.d,sel:i,open:1,f:[l.mm,...FACTS[i]],c:l.c})),
+  {t:'Together, one deep sleep',k:'All five layers',p:'Cool on top, cradling in the middle, steady underneath. That is a Hafan night.',sel:-1,open:0,f:['300 mm deep','Medium-firm','Rolled delivery']}];
+const tot=LAYERS.reduce((a,l)=>a+parseInt(l.mm),0);
+$('#meter').innerHTML=LAYERS.map(l=>`<i style="flex:${parseInt(l.mm)}"></i>`).join('');
+$('#steps').innerHTML=STEPS.map(s=>`<div class="step"><div class="card2"><small>${s.c?`<span class="sw" style="background:${s.c}"></span>`:''}${s.k}</small><h3>${s.t}</h3><p>${s.p}</p>${s.f?`<div class="facts">${s.f.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div></div>`).join('');
+for(const el of document.querySelectorAll('.card,.size,details,.paper h2,.faq h2,.close h2')) el.classList.add('rv');
+const rvo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>reduce?el.classList.add('in'):rvo.observe(el));
+
+/* sign-up forms (front end only in this preview) */
+for(const f of document.querySelectorAll('form.notify')){
+  f.addEventListener('submit',e=>{e.preventDefault();const inp=f.querySelector('input'),m=f.parentElement.querySelector('.msg')||f.nextElementSibling;
+    const v=inp.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.textContent='Please enter a valid email address.';inp.focus();return}
+    m.textContent='Thank you. You\'re on the list for launch day.';inp.value='';
+    try{const k='hafan-list',a=JSON.parse(localStorage.getItem(k)||'[]');a.push(v);localStorage.setItem(k,JSON.stringify(a))}catch(_){}
+  });
+}
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+
+/* 3D */
+if(window.THREE){
+const T=THREE,MW=4.2,MD=5.8;
+const quilt=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=256;const q=cv.getContext('2d');q.fillStyle='#f4f6fb';q.fillRect(0,0,256,256);
+  q.strokeStyle='#c6d3e6';q.lineWidth=2;q.setLineDash([6,5]);for(let i=-256;i<=512;i+=64){q.beginPath();q.moveTo(i,0);q.lineTo(i+256,256);q.stroke();q.beginPath();q.moveTo(i,256);q.lineTo(i+256,0);q.stroke()}
+  q.setLineDash([]);q.fillStyle='#d7e1ef';for(let a=0;a<=256;a+=64)for(let b=0;b<=256;b+=64){q.beginPath();q.arc(a,b+32,2.5,0,7);q.fill()}
+  const tx=new T.CanvasTexture(cv);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(.55,.55);tx.anisotropy=4;return tx})();
+function slab(w,d,h,mat){const r=.32,s=new T.Shape(),x=-w/2,y=-d/2;
+  s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+d-r);s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);s.lineTo(x+r,y+d);s.quadraticCurveTo(x,y+d,x,y+d-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+  const g=new T.ExtrudeGeometry(s,{depth:Math.max(.01,h-.08),bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:4,curveSegments:10});
+  g.rotateX(-Math.PI/2);g.translate(0,-(h-.08)/2,0);return new T.Mesh(g,mat)}
+function mattress(){const grp=new T.Group(),parts=[];
+  LAYERS.forEach((l,i)=>{let m;
+    if(l.spring){m=new T.Group();
+      const shell=slab(MW,MD,l.h,new T.MeshStandardMaterial({color:'#6f8fc4',transparent:true,opacity:.18,depthWrite:false,roughness:.6}));m.add(shell);
+      const cols=11,rows=15,cyl=new T.CylinderGeometry(.15,.15,l.h*.9,14),im=new T.InstancedMesh(cyl,new T.MeshStandardMaterial({color:l.c,roughness:.75}),cols*rows),o=new T.Object3D();let k=0;
+      for(let a=0;a<cols;a++)for(let b=0;b<rows;b++){o.position.set((a-(cols-1)/2)*(MW-.5)/(cols-1),0,(b-(rows-1)/2)*(MD-.5)/(rows-1));o.updateMatrix();im.setMatrixAt(k++,o.matrix)}
+      m.add(im);m.userData.mats=[shell.material,im.material];
+    }else{const mat=new T.MeshStandardMaterial({color:l.c,roughness:i===0?.9:.65,map:i===0?quilt:null});
+      if(i===0){const side=new T.MeshStandardMaterial({color:'#e8eef7',roughness:.9});m=slab(MW,MD,l.h,[mat,side]);m.userData.mats=[mat,side]}
+      else{m=slab(MW,MD,l.h,mat);m.userData.mats=[mat]}}
+    m.userData.h=l.h;grp.add(m);parts.push(m)});
+  grp.userData.parts=parts;return grp}
+function layout(grp,gap){const ps=grp.userData.parts;let tot=0;for(const p of ps)tot+=p.userData.h;tot+=gap*(ps.length-1);let y=tot/2;
+  for(const p of ps){y-=p.userData.h/2;p.position.y=y;y-=p.userData.h/2+gap}}
+function lights(sc){sc.add(new T.HemisphereLight('#cfe2ff','#0b1a3a',.85));const k=new T.DirectionalLight('#ffffff',1.1);k.position.set(-4,8,6);sc.add(k);const r=new T.DirectionalLight('#8fbfe6',.9);r.position.set(5,2,-6);sc.add(r)}
+function shadow(){const cv=document.createElement('canvas');cv.width=cv.height=128;const q=cv.getContext('2d'),g=q.createRadialGradient(64,64,4,64,64,64);g.addColorStop(0,'rgba(0,0,10,.55)');g.addColorStop(1,'rgba(0,0,10,0)');q.fillStyle=g;q.fillRect(0,0,128,128);
+  const m=new T.Mesh(new T.PlaneGeometry(MW*1.9,MD*1.6),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;return m}
+function renderer(cv){const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;return r}
+function fit(r,cam,cv){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();return w/h}
+const onScreen=new Map(),io=new IntersectionObserver(es=>es.forEach(e=>onScreen.set(e.target,e.isIntersecting)));
+
+/* hero scene */
+{
+const cv=$('#heroGL'),r=renderer(cv),sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);lights(sc);
+const m=mattress();layout(m,0);m.rotation.set(.0,-.55,0);sc.add(m);const sh=shadow();sc.add(sh);
+const silk=[];for(let i=0;i<28;i++){const n=160,pos=new Float32Array(n*3),g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));
+  const ln=new T.Line(g,new T.LineBasicMaterial({color:i<16?'#eef3fb':'#8fbfe6',transparent:true,opacity:i<16?.12+.5*Math.sin(i/15*Math.PI):.12+.45*Math.sin((i-16)/11*Math.PI)}));sc.add(ln);silk.push(ln)}
+const sp=new Float32Array(900);for(let i=0;i<900;i+=3){sp[i]=(Math.random()-.5)*40;sp[i+1]=Math.random()*14-2;sp[i+2]=-8-Math.random()*12}
+const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(sp,3));sc.add(new T.Points(sg,new T.PointsMaterial({color:'#dbe7ff',size:.05,transparent:true,opacity:.8})));
+let aspect=1;const ro2=new ResizeObserver(()=>{aspect=fit(r,cam,cv)||1;const narrow=aspect<1,d=Math.max(16.5,12.5/aspect);cam.position.set(0,d*.26,d);cam.lookAt(0,narrow?-1.3:.9,0)});ro2.observe(cv);io.observe(cv);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+let t=0,last=0;
+function frame(ms){requestAnimationFrame(frame);if(onScreen.get(cv)===false)return;const dt=Math.min(.05,(ms-last)/1000||0);last=ms;if(!reduce)t+=dt;
+  const bob=Math.sin(t*1.1)*.12;m.position.y=.2+bob;sh.position.y=-1.1;sh.material.opacity=.9-bob*1.5;
+  m.rotation.y=-.55+Math.sin(t*.35)*.35+mx*.4;m.rotation.x=.08+my*.08;
+  const p=Math.min(1,scrollY/innerHeight);layout(m,p*.35);
+  silk.forEach((ln,i)=>{const a=ln.geometry.attributes.position.array,blue=i>=16,j=blue?i-16:i;for(let k=0;k<160;k++){const xx=-16+k*.2;
+    a[k*3]=xx;a[k*3+1]=(blue?2.2:3.1)+Math.sin(xx*.28+t*.5+j*.05)*(blue?.7:1)+Math.sin(xx*.11-t*.3)*.6+j*.035-xx*.06;a[k*3+2]=-5-j*.06}ln.geometry.attributes.position.needsUpdate=true});
+  r.render(sc,cam)}
+requestAnimationFrame(frame);
+}
+
+/* exploded layers scene */
+{
+const cv=$('#layerGL'),r=renderer(cv),sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,100);lights(sc);
+const m=mattress();sc.add(m);const sh=shadow();sh.position.y=-2.6;sc.add(sh);
+let target=0,cur=0,sel=-1,rotY=0,drag=null,dragOff=0,active=-1;
+const ro3=new ResizeObserver(()=>{const a=fit(r,cam,cv)||1;const d=Math.max(16.5,15.5/a);cam.position.set(0,d*.39,d);cam.lookAt(0,a<1?.6:-.2,0)});ro3.observe(cv);io.observe(cv);
+const stepEls=[...document.querySelectorAll('.step')],sec=$('#layers'),capT=$('#capT'),capM=$('#capM'),bar=$('#bar'),mi=[...document.querySelectorAll('#meter i')];
+function track(){const vh=innerHeight,mid=vh*(innerWidth<=900?.72:.5);let best=0,bd=1e9;
+  stepEls.forEach((el,i)=>{const b=el.querySelector('.card2').getBoundingClientRect(),d=Math.abs((b.top+b.bottom)/2-mid);if(d<bd){bd=d;best=i}});
+  const sr=sec.getBoundingClientRect(),prog=Math.min(1,Math.max(0,-sr.top/(sr.height-vh)));bar.style.width=(prog*100).toFixed(1)+'%';rotY=-1.15+prog*2.6;
+  if(best!==active){active=best;const st=STEPS[best];stepEls.forEach((e,i)=>e.classList.toggle('on',i===best));sel=st.sel;target=st.open;
+    capT.textContent=st.sel>=0?st.t:(best?'All together':'Hafan mattress');capM.textContent=st.sel>=0?LAYERS[st.sel].mm:tot+' mm';mi.forEach((x,i)=>x.classList.toggle('on',st.sel<0?best>0:i===st.sel))}}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);track();
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,r:dragOff};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(drag){dragOff=drag.r+(e.clientX-drag.x)*.01}});
+const up=()=>{drag=null;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+let last=0;
+function frame(ms){requestAnimationFrame(frame);if(onScreen.get(cv)===false)return;const dt=Math.min(.05,(ms-last)/1000||0);last=ms;
+  cur+=(target-cur)*Math.min(1,dt*4);layout(m,cur*.9);m.rotation.y+=(rotY+dragOff-m.rotation.y)*Math.min(1,dt*4);m.rotation.x=.12;
+  m.userData.parts.forEach((p,i)=>{const on=sel<0||sel===i,lift=sel===i?.25*cur:0;p.position.x+=((sel===i?.35*cur:0)-p.position.x)*Math.min(1,dt*6);p.position.y+=lift;
+    for(const mt of p.userData.mats){if(mt.userData.base===undefined)mt.userData.base=mt.transparent?mt.opacity:1;mt.transparent=true;const goal=on?mt.userData.base:mt.userData.base*.22;mt.opacity+=(goal-mt.opacity)*Math.min(1,dt*6)}});
+  r.render(sc,cam)}
+requestAnimationFrame(frame);
+}
+}
+}
+</script>
+</body>
+</html>
